@@ -21,6 +21,16 @@
       </div>
     </div>
 
+    <div id="input-progress" class="input-progress hidden">
+      <div class="progress-label">输入进度</div>
+      <div class="progress-bar-container">
+        <div id="progress-bar" class="progress-bar"></div>
+      </div>
+      <div class="progress-text">
+        <span id="progress-current">0</span> / <span id="progress-total">0</span>
+      </div>
+    </div>
+
     <div id="game-status" class="game-status">点击开始按钮开始游戏</div>
 
     <div class="game-board">
@@ -32,6 +42,68 @@
 
     <div class="controls">
       <button id="start-btn" class="start-btn">开始游戏</button>
+      <button id="settings-btn" class="settings-btn">⚙️ 高级设置</button>
+    </div>
+
+    <div id="settings-overlay" class="settings-overlay"></div>
+    <div id="settings-drawer" class="settings-drawer">
+      <div class="drawer-header">
+        <h2>⚙️ 高级设置</h2>
+        <button id="close-settings" class="close-btn">&times;</button>
+      </div>
+      <div class="drawer-content">
+        <div class="setting-item">
+          <div class="setting-header">
+            <label for="light-on-duration">亮灯时长</label>
+            <span id="light-on-value" class="setting-value">600 ms</span>
+          </div>
+          <input type="range" id="light-on-duration" min="100" max="2000" step="100" value="600">
+          <div class="setting-hint">按钮亮起的持续时间</div>
+        </div>
+
+        <div class="setting-item">
+          <div class="setting-header">
+            <label for="light-off-duration">间隔时长</label>
+            <span id="light-off-value" class="setting-value">300 ms</span>
+          </div>
+          <input type="range" id="light-off-duration" min="50" max="1500" step="50" value="300">
+          <div class="setting-hint">两个灯之间的间隔时间</div>
+        </div>
+
+        <div class="setting-item">
+          <div class="setting-header">
+            <label for="auto-next-level">自动进入下一关</label>
+            <label class="toggle-switch">
+              <input type="checkbox" id="auto-next-level" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <div class="setting-hint">通关后自动进入下一关，否则需手动确认</div>
+        </div>
+
+        <div class="setting-item">
+          <div class="setting-header">
+            <label for="show-input-progress">显示输入进度</label>
+            <label class="toggle-switch">
+              <input type="checkbox" id="show-input-progress" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <div class="setting-hint">显示当前输入进度和序列总长度</div>
+        </div>
+      </div>
+      <div class="drawer-footer">
+        <button id="reset-settings" class="reset-btn">恢复默认</button>
+        <button id="save-settings" class="save-btn">保存设置</button>
+      </div>
+    </div>
+
+    <div id="next-level-modal" class="modal hidden">
+      <div class="modal-content">
+        <h3>🎉 恭喜通关！</h3>
+        <p id="next-level-text">准备进入下一关</p>
+        <button id="confirm-next-level" class="start-btn">继续下一关</button>
+      </div>
     </div>
 
     <div class="instructions">
